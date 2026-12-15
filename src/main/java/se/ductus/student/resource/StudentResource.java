@@ -1,15 +1,13 @@
 package se.ductus.student.resource;
 
-import jakarta.ws.rs.GET;
-import jakarta.ws.rs.Path;
-import jakarta.ws.rs.Produces;
-import jakarta.ws.rs.core.MediaType;
+import jakarta.ws.rs.*;
+import jakarta.ws.rs.core.*;
 import se.ductus.student.dto.Student;
 
 @Path("/students")
 public class StudentResource {
 
-    // Mocked list of students
+    // Mocked array of students
     public Student[] students = {
             new Student(1, "Olof Viktor", true),
             new Student(2, "Elisa Pettersson", true),
@@ -26,7 +24,11 @@ public class StudentResource {
     @GET
     @Path("/{id}")
     @Produces(MediaType.APPLICATION_JSON)
-    public Student specificStudent(int id){
+    public Student specificStudent(@PathParam("id") int id) {
+        if (id < 0 || id >= students.length) {
+            throw new NotFoundException();
+        }
+
         return students[id];
     }
 }
