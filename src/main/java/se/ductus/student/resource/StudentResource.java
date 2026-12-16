@@ -1,26 +1,30 @@
 package se.ductus.student.resource;
 
+import jakarta.inject.Inject;
 import jakarta.ws.rs.*;
 import jakarta.ws.rs.core.*;
 import se.ductus.student.dto.Student;
+import se.ductus.student.service.StudentService;
+
+import java.util.List;
 
 @Path("/students")
 public class StudentResource {
 
-    // Mocked array of students
-    public Student[] students = {
-            new Student(1, "Olof Viktor", true),
-            new Student(2, "Elisa Pettersson", true),
-            new Student(3, "Emil Svensson", true),
-            new Student(4, "Ana Fernandez", false)
-    };
+    private final StudentService studentService;
+
+    @Inject
+    public StudentResource(StudentService studentService) {
+        this.studentService = studentService;
+    }
 
     @GET
     @Produces(MediaType.APPLICATION_JSON)
-    public Student[] students() {
-        return students;
+    public List<Student> students() {
+        return studentService.getStudents();
     }
 
+    /*
     @GET
     @Path("/{id}")
     @Produces(MediaType.APPLICATION_JSON)
@@ -31,4 +35,5 @@ public class StudentResource {
 
         return students[id];
     }
+    */
 }
