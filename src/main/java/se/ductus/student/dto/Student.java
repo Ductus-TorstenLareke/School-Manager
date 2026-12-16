@@ -1,7 +1,7 @@
 package se.ductus.student.dto;
 
 public record Student(
-        int id,
+        Long id,
         String name,
         boolean isActive
 ) {}

@@ -2,23 +2,28 @@ package se.ductus.student.service;
 
 import jakarta.enterprise.context.ApplicationScoped;
 import se.ductus.student.dto.Student;
+import se.ductus.student.repository.StudentRepository;
 
-import java.util.Arrays;
 import java.util.List;
 
 @ApplicationScoped
 public class StudentService {
 
-    // Mocked array of students
-    public Student[] students = {
-            new Student(1, "Olof Viktor", true),
-            new Student(2, "Elisa Pettersson", true),
-            new Student(3, "Emil Svensson", true),
-            new Student(4, "Ana Fernandez", false)
-    };
+    private final StudentRepository studentRepository;
+
+    public StudentService(StudentRepository studentRepository){
+        this.studentRepository = studentRepository;
+    }
 
     public List<Student> getStudents() {
-        return Arrays.asList(students);
+        return studentRepository.listAll()
+                .stream()
+                .map(entity -> new Student(
+                        entity.id,
+                        entity.name,
+                        entity.isActive
+                ))
+                .toList();
     }
 
 }

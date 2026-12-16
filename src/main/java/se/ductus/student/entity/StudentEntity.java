@@ -12,5 +12,6 @@ public class StudentEntity {
 
     public String name;
 
+    @Column(name = "is_active")
     public boolean isActive;
 }
