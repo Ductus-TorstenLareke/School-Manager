@@ -24,16 +24,10 @@ public class StudentResource {
         return studentService.getStudents();
     }
 
-    /*
-    @GET
+    @DELETE
     @Path("/{id}")
     @Produces(MediaType.APPLICATION_JSON)
-    public Student specificStudent(@PathParam("id") int id) {
-        if (id < 0 || id >= students.length) {
-            throw new NotFoundException();
-        }
-
-        return students[id];
+    public boolean deactivate(@PathParam("id") Long id) {
+        return studentService.deactivateStudent(id);
     }
-    */
 }
