@@ -33,10 +33,6 @@ public class StudentRepository implements PanacheRepository<StudentEntity> {
             case ID -> Sort.by("id").descending();
         };
 
-        System.out.println("Request: " + request);
-        System.out.println("Filters: " + filters);
-        System.out.println("Params: " + params);
-
         if (filters.isEmpty()) {
             return listAll(sort);
         }
