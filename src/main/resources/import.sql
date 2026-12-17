@@ -1,6 +1,6 @@
 -- SQL File to populate the database during development on (re)start.
 
--- Students
+-- 1. Students
 INSERT INTO students (name, is_active)
 VALUES
     ('Olof Viktorsson', true),
@@ -26,7 +26,7 @@ VALUES
     ('Viktor Ekström', true),
     ('Isabella Rossi', true);
 
--- Courses
+-- 2. Courses
 INSERT INTO courses (name, is_required)
 VALUES
     ('Math 1A', true),
@@ -59,3 +59,40 @@ VALUES
     ('Music 1', false),
     ('Spanish 1', false),
     ('German 1', false);
+
+-- 3. Enrollments
+INSERT INTO enrollments (student_id, course_id, grade)
+VALUES
+    (1, 1, 'A'),
+    (1, 3, 'C'),
+    (1, 5, 'NONE'),
+    (2, 1, 'B'),
+    (2, 2, 'D'),
+    (2, 7, 'A'),
+    (3, 1, 'E'),
+    (3, 4, 'F'),
+    (3, 5, 'NONE'),
+    (4, 2, 'C'),
+    (5, 1, 'B'),
+    (5, 3, 'A'),
+    (5, 11, 'NONE'),
+    (7, 4, 'D'),
+    (7, 5, 'C'),
+    (8, 1, 'F'),
+    (8, 19, 'A'),
+    (9, 3, 'B'),
+    (9, 7, 'NONE'),
+    (10, 1, 'C'),
+    (10, 20, 'A'),
+    (11, 5, 'D'),
+    (12, 3, 'E'),
+    (13, 7, 'B'),
+    (14, 1, 'A'),
+    (15, 19, 'NONE'),
+    (16, 20, 'C'),
+    (17, 4, 'F'),
+    (18, 8, 'B'),
+    (19, 3, 'NONE'),
+    (20, 1, 'D'),
+    (21, 5, 'A'),
+    (22, 7, 'C');
