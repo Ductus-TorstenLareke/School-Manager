@@ -1,25 +1,29 @@
 package se.ductus.course.resource;
 
+import jakarta.inject.Inject;
 import jakarta.ws.rs.*;
 import jakarta.ws.rs.core.MediaType;
+import org.eclipse.microprofile.openapi.annotations.Operation;
 import se.ductus.course.dto.Course;
+import se.ductus.course.service.CourseService;
+
+import java.util.List;
 
 @Path("/courses")
 public class CourseResource {
 
-    // Mocked array of courses
-    public Course[] courses = {
-            new Course(1, "Math 1A", 30, true),
-            new Course(2, "History 1", 15, false),
-            new Course(3, "English 2", 30, true),
-            new Course(4, "Physics 1", 15, false),
-            new Course(5, "Math 2A", 30, true)
-    };
+    private final CourseService courseService;
+
+    @Inject
+    public CourseResource(CourseService courseService) {
+        this.courseService = courseService;
+    }
 
     @GET
     @Produces(MediaType.APPLICATION_JSON)
-    public Course[] courses() {
-        return courses;
+    @Operation(summary = "Get a list of all courses.")
+    public List<Course> courses() {
+        return courseService.getCourses();
     }
 }
 

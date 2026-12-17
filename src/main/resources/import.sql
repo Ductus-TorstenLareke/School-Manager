@@ -1,6 +1,6 @@
 -- SQL File to populate the database during development on (re)start.
 
--- Students
+-- 1. Students
 INSERT INTO students (name, is_active)
 VALUES
     ('Olof Viktorsson', true),
@@ -9,4 +9,90 @@ VALUES
     ('Ana Fernandez', false),
     ('Elsa Isaksdotter', true),
     ('Cecilia Silverskjöld', false),
-    ('James Wesson', true);
+    ('James Wesson', true),
+    ('William Lindberg', true),
+    ('Alice Bergström', true),
+    ('Mohammed Hassan', true),
+    ('Liam Andersson', false),
+    ('Sofia Eriksson', true),
+    ('Oliver Nyström', true),
+    ('Emma Lundqvist', true),
+    ('Lucas Johansson', false),
+    ('Hugo Sandberg', true),
+    ('Julia Karlsson', true),
+    ('Amira Khalil', true),
+    ('Alexander Holm', false),
+    ('Maja Söderberg', true),
+    ('Viktor Ekström', true),
+    ('Isabella Rossi', true);
+
+-- 2. Courses
+INSERT INTO courses (name, is_required)
+VALUES
+    ('Math 1A', true),
+    ('History 1', false),
+    ('English 2', true),
+    ('Physics 1', false),
+    ('Math 2A', true),
+    ('Math 3C', false),
+    ('Swedish 1', true),
+    ('Swedish 2', true),
+    ('English 1', true),
+    ('English 3', false),
+    ('Physics 2', false),
+    ('Chemistry 1', false),
+    ('Chemistry 2', false),
+    ('Biology 1', false),
+    ('Biology 2', false),
+    ('Social Studies 1', true),
+    ('Religious Studies 1', true),
+    ('Physical Education 1', true),
+    ('Programming 1', false),
+    ('Programming 2', false),
+    ('Web Development 1', false),
+    ('Computer Science 1', false),
+    ('Psychology 1', false),
+    ('Philosophy 1', false),
+    ('Geography 1', false),
+    ('Economics 1', false),
+    ('Art 1', false),
+    ('Music 1', false),
+    ('Spanish 1', false),
+    ('German 1', false);
+
+-- 3. Enrollments
+INSERT INTO enrollments (student_id, course_id, grade)
+VALUES
+    (1, 1, 'A'),
+    (1, 3, 'C'),
+    (1, 5, 'NONE'),
+    (2, 1, 'B'),
+    (2, 2, 'D'),
+    (2, 7, 'A'),
+    (3, 1, 'E'),
+    (3, 4, 'F'),
+    (3, 5, 'NONE'),
+    (4, 2, 'C'),
+    (5, 1, 'B'),
+    (5, 3, 'A'),
+    (5, 11, 'NONE'),
+    (7, 4, 'D'),
+    (7, 5, 'C'),
+    (8, 1, 'F'),
+    (8, 19, 'A'),
+    (9, 3, 'B'),
+    (9, 7, 'NONE'),
+    (10, 1, 'C'),
+    (10, 20, 'A'),
+    (11, 5, 'D'),
+    (12, 3, 'E'),
+    (13, 7, 'B'),
+    (14, 1, 'A'),
+    (15, 19, 'NONE'),
+    (16, 20, 'C'),
+    (17, 4, 'F'),
+    (18, 8, 'B'),
+    (19, 3, 'NONE'),
+    (20, 1, 'D'),
+    (21, 5, 'A'),
+    (22, 7, 'C');

@@ -1,8 +1,7 @@
 package se.ductus.course.dto;
 
-public record Course(
-        int id,
+public record Course (
+        Long id,
         String name,
-        int coursePoints,
         boolean isRequired
 ) {}
