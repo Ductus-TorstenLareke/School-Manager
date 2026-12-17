@@ -2,6 +2,7 @@ package se.ductus.enrollment.entity;
 
 import jakarta.persistence.*;
 import se.ductus.course.entity.CourseEntity;
+import se.ductus.enrollment.dto.Enrollment;
 import se.ductus.enrollment.enums.Grade;
 import se.ductus.student.entity.StudentEntity;
 
@@ -24,4 +25,8 @@ public class EnrollmentEntity {
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
     private Grade grade = Grade.NONE;
+
+    public Enrollment toDto(){
+        return new Enrollment(id, student.id, course.id, grade);
+    }
 }
